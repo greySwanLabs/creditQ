@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CreditQ — India's Credit Intelligence · AffluenceQ</title>
-<meta name="description" content="CreditQ.AffluenceQ — quarterly intelligence on India's credit market. ₹170 lakh crore of retail lending data: products, lenders, asset quality, borrowers.">
+<title>CreditQ — India's Credit Market, Read by Signal · AffluenceQ</title>
+<meta name="description" content="CreditQ.AffluenceQ — quarterly intelligence on India's credit market. Growth, selection, stress, and where credit is going.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +25,11 @@
     --muted: rgba(255,255,255,.55);
     --faint: rgba(255,255,255,.38);
     --green: #4ade80;
+    --green-soft: rgba(74,222,128,.1);
     --amber: #fbbf24;
+    --amber-soft: rgba(251,191,36,.1);
     --red: #f87171;
+    --red-soft: rgba(248,113,113,.1);
     --radius: 14px;
     --radius-sm: 8px;
     --serif: 'Playfair Display', Georgia, serif;
@@ -38,11 +41,18 @@
   body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   ::selection { background: rgba(212,168,67,.35); }
 
-  /* SIDEBAR */
-  .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 266px; z-index: 100; background: var(--bg-deep); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 266px; z-index: 100;
+    background: var(--bg-deep); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow-y: auto;
+  }
   .sidebar-head { padding: 24px 24px 20px; border-bottom: 1px solid var(--border); }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
-  .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--gold); display: inline-flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 700; font-size: 18px; color: #0a0a0a; flex: 0 0 auto; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 8px; background: var(--gold);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-weight: 700; font-size: 18px; color: #0a0a0a; flex: 0 0 auto;
+  }
   .brand-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
   .brand-name em { font-style: normal; color: var(--gold); }
   .brand-sub { font-size: .62rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--faint); margin-top: 2px; }
@@ -57,11 +67,15 @@
   .nav-item.active { background: var(--gold-soft); color: var(--gold); }
   .nav-item .n-icon { width: 19px; text-align: center; font-size: .95rem; flex: 0 0 auto; }
   .sidebar-foot { padding: 18px 24px; border-top: 1px solid var(--border); font-size: .72rem; color: var(--faint); line-height: 1.65; font-weight: 300; }
+
   .main-content { margin-left: 266px; min-height: 100vh; }
   .mobile-topbar { display: none; }
-  @media (max-width: 1080px) { .sidebar { display: none; } .main-content { margin-left: 0; } .mobile-topbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 13px 22px; } }
+  @media (max-width: 1080px) {
+    .sidebar { display: none; }
+    .main-content { margin-left: 0; }
+    .mobile-topbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 13px 22px; }
+  }
 
-  /* HERO */
   .hero { max-width: 1360px; margin: 0 auto; padding: 64px 40px 36px; }
   .kicker { font-size: .72rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
   .kicker::before { content: ''; width: 26px; height: 1px; background: var(--gold); display: inline-block; }
@@ -71,14 +85,12 @@
   .meta-pill { font-size: .74rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--border); padding: 6px 13px; border-radius: 999px; }
   .meta-pill b { color: var(--text); font-weight: 600; }
 
-  /* SECTIONS */
   .wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
   section.block { padding: 56px 0 8px; }
   .section-head { margin-bottom: 30px; max-width: 780px; }
   .section-head h2 { font-family: var(--serif); font-size: clamp(1.55rem, 2.6vw, 2.05rem); font-weight: 600; letter-spacing: -0.01em; margin-bottom: 10px; }
   .section-head p { font-size: .94rem; font-weight: 300; color: var(--muted); line-height: 1.7; }
 
-  /* KPI */
   .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
   @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 620px) { .kpi-grid { grid-template-columns: 1fr; } }
@@ -90,11 +102,10 @@
   .kpi-note { font-size: .8rem; font-weight: 500; color: var(--muted); }
   .kpi-note .up { color: var(--green); }
   .kpi-note .down { color: var(--red); }
+  .kpi-date { font-size: .68rem; color: var(--faint); margin-top: 6px; font-family: var(--mono); }
 
-  /* CARDS */
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
-  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } .grid-3 { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px 20px; transition: border-color .25s; }
   .card:hover { border-color: var(--border-strong); }
   .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
@@ -105,9 +116,8 @@
   .badge.pub { background: rgba(255,255,255,.05); color: var(--muted); border: 1px solid var(--border); }
   .chart-box { position: relative; height: 340px; }
   .chart-box.tall { height: 420px; }
-  .chart-box.short { height: 280px; }
+  .card-date { font-size: .68rem; color: var(--faint); font-family: var(--mono); margin-top: 12px; }
 
-  /* TABLES */
   .table-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 18px; }
   .table-card .card-head { padding: 22px 26px 0; }
   .table-scroll { overflow-x: auto; padding: 4px 10px 10px; }
@@ -122,25 +132,40 @@
   .c-rank { font-family: var(--mono); color: var(--gold); font-weight: 600; font-size: .8rem; }
   .c-name { color: var(--text); font-weight: 600; }
   .c-val { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .c-up { color: var(--green); font-weight: 600; }
-  .c-down { color: var(--red); font-weight: 600; }
-  .tag { display: inline-block; padding: 3px 10px; border-radius: 5px; font-size: .7rem; font-weight: 700; letter-spacing: .06em; }
-  .tag.ultra { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
-  .tag.high { background: rgba(74,222,128,.1); color: var(--green); }
-  .tag.med { background: rgba(251,191,36,.1); color: var(--amber); }
-  .tag.low { background: rgba(248,113,113,.1); color: var(--red); }
   .table-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 26px; border-top: 1px solid var(--border); font-size: .76rem; color: var(--faint); }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 5px; font-size: .7rem; font-weight: 700; letter-spacing: .06em; }
+  .tag.high { background: var(--green-soft); color: var(--green); }
+  .tag.med { background: var(--amber-soft); color: var(--amber); }
+  .tag.low { background: var(--red-soft); color: var(--red); }
 
-  /* percentile bar */
-  .pct-cell { display: flex; align-items: center; gap: 10px; }
-  .pct-bar { flex: 0 0 90px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
-  .pct-fill { height: 100%; border-radius: 3px; background: var(--gold); }
-  .pct-num { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+  .change-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
+  @media (max-width: 980px) { .change-grid { grid-template-columns: 1fr; } }
+  .change-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 28px 24px; transition: border-color .25s, background .25s; }
+  .change-card:hover { border-color: var(--border-strong); background: var(--card-hover); }
+  .change-num { font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--gold); letter-spacing: .1em; margin-bottom: 10px; }
+  .change-card h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.005em; margin-bottom: 10px; line-height: 1.3; }
+  .change-card p { font-size: .9rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+  .change-takeaway { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: .84rem; font-weight: 500; color: var(--text); }
 
-  /* FOOTER */
-  .site-footer { margin-top: 80px; background: var(--bg-deep); border-top: 1px solid var(--border); padding: 44px 32px 38px; text-align: center; }
-  .site-footer p { font-size: .8rem; color: var(--faint); margin: 5px 0; font-weight: 300; }
-  .site-footer .fbrand { color: var(--gold); font-weight: 600; }
+  .crosslink-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 48px 0 24px; }
+  @media (max-width: 980px) { .crosslink-grid { grid-template-columns: 1fr; } }
+  .crosslink-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: border-color .25s, background .25s; text-decoration: none; color: inherit; display: block; }
+  .crosslink-card:hover { border-color: var(--gold-border); background: var(--card-hover); }
+  .crosslink-card .cl-domain { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--gold); margin-bottom: 8px; }
+  .crosslink-card .cl-desc { font-size: .88rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
+  .crosslink-card .cl-arrow { margin-top: 14px; font-size: .78rem; color: var(--faint); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+  .site-footer { margin-top: 80px; background: var(--bg-deep); border-top: 1px solid var(--border); }
+  .footer-cta { text-align: center; padding: 48px 32px 32px; border-bottom: 1px solid var(--border); }
+  .footer-cta p { font-size: 1rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+  .footer-cta a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-border); transition: color .2s; }
+  .footer-cta a:hover { color: var(--text); }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 32px; padding: 28px 32px; }
+  .footer-links a { font-size: .85rem; color: var(--faint); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-links a .fl-domain { font-weight: 600; color: var(--muted); }
+  .footer-links a:hover .fl-domain { color: var(--text); }
+  .footer-bottom { text-align: center; padding: 0 32px 38px; font-size: .76rem; color: var(--faint); font-weight: 300; line-height: 1.7; }
 
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
@@ -149,40 +174,37 @@
 </head>
 <body>
 
-<!-- ================= SIDEBAR ================= -->
 <aside class="sidebar">
   <div class="sidebar-head">
     <a class="brand" href="#top">
       <span class="brand-mark">C</span>
-      <span>
-        <span class="brand-name">Credit<em>Q</em></span>
-        <div class="brand-sub">AffluenceQ</div>
-      </span>
+      <span><span class="brand-name">Credit<em>Q</em></span><div class="brand-sub">AffluenceQ</div></span>
     </a>
   </div>
   <nav class="sidebar-nav" id="sideNav">
     <div class="nav-group">
-      <div class="nav-group-label"><span class="dot prop"></span>Quarterly Intelligence</div>
-      <a class="nav-item active" href="#pulse"><span class="n-icon">📊</span>Credit Pulse</a>
-      <a class="nav-item" href="#products"><span class="n-icon">🏠</span>Product Tracker</a>
-      <a class="nav-item" href="#lenders"><span class="n-icon">🏦</span>Lender Landscape</a>
-      <a class="nav-item" href="#quality"><span class="n-icon">🛡️</span>Asset Quality</a>
+      <div class="nav-group-label"><span class="dot prop"></span>Market Read</div>
+      <a class="nav-item active" href="#pulse"><span class="n-icon">📊</span>Quarterly Pulse</a>
+      <a class="nav-item" href="#changes"><span class="n-icon">🔍</span>Four Changes</a>
+      <a class="nav-item" href="#product"><span class="n-icon">🏦</span>Product Map</a>
+      <a class="nav-item" href="#borrower"><span class="n-icon">👤</span>Borrower Selection</a>
+      <a class="nav-item" href="#lender"><span class="n-icon">💼</span>Lender Behaviour</a>
+      <a class="nav-item" href="#risk"><span class="n-icon">⚠️</span>Risk &amp; Asset Quality</a>
     </div>
     <div class="nav-group">
-      <div class="nav-group-label"><span class="dot pub"></span>Segments & Macro</div>
-      <a class="nav-item" href="#msme"><span class="n-icon">🏭</span>MSME & Commercial</a>
+      <div class="nav-group-label"><span class="dot pub"></span>Segments</div>
+      <a class="nav-item" href="#msme"><span class="n-icon">🏭</span>MSME Credit</a>
       <a class="nav-item" href="#women"><span class="n-icon">👩</span>Women in Credit</a>
-      <a class="nav-item" href="#macro"><span class="n-icon">🌍</span>Macro Context</a>
-      <a class="nav-item" href="#rbi"><span class="n-icon">🏛️</span>Public Data · RBI</a>
-      <a class="nav-item" href="#notes"><span class="n-icon">📝</span>Research Notes</a>
+      <a class="nav-item" href="#geography"><span class="n-icon">🗺️</span>Geography</a>
+      <a class="nav-item" href="#funding"><span class="n-icon">💰</span>Funding Conditions</a>
+      <a class="nav-item" href="#methodology"><span class="n-icon">📋</span>Methodology</a>
     </div>
   </nav>
   <div class="sidebar-foot">
-    Quarterly credit intelligence from TransUnion CIBIL, Experian, RBI, BCG, and SIDBI. Updated every quarter.
+    Sources: RBI, TransUnion CIBIL, CRIF High Mark, SIDBI, Experian. Vintages differ by series and are shown beside each figure.
   </div>
 </aside>
 
-<!-- Mobile fallback topbar -->
 <div class="mobile-topbar">
   <span class="brand-mark">C</span>
   <span><span class="brand-name" style="font-size:1.1rem;">Credit<em>Q</em></span></span>
@@ -190,740 +212,552 @@
 
 <div class="main-content">
 
-<!-- ================= HERO ================= -->
 <div class="hero" id="top">
-  <div class="kicker">India's Credit Intelligence</div>
-  <h1>How India lends — the quarterly view.</h1>
+  <div class="kicker">A Public Credit Monitor from AffluenceQ</div>
+  <h1>India's credit market is still growing. The selection rules are changing.</h1>
   <p class="lede">
-    CreditQ maps India's ₹170 lakh crore credit market: home loans, gold loans, personal loans, auto finance, credit cards, and the lenders behind them. Every metric carries its source and vintage.
+    CreditQ reads the market through four questions: where credit is going, who is getting it,
+    what lenders are selecting for, and where stress is forming. The page separates balances
+    from originations, accounts from borrowers, and late delinquency from the earlier signals
+    that usually arrive first.
   </p>
   <div class="hero-meta">
-    <span class="meta-pill">Updated quarterly · TU CIBIL / Experian / RBI / BCG / SIDBI</span>
-    <span class="meta-pill">Data as of <b>Q4 FY26 (Mar 2026)</b></span>
+    <span class="meta-pill"><b>Core quarterly snapshot:</b> March 2026</span>
+    <span class="meta-pill"><b>Monthly risk overlay:</b> April to May 2026</span>
+    <span class="meta-pill">Every figure carries its source, metric and data date</span>
   </div>
 </div>
 
-<!-- ================= CREDIT PULSE ================= -->
 <section class="block" id="pulse">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Quarterly Credit Pulse</div>
-      <h2>The State of Indian Lending</h2>
-      <p>Headline metrics from the Q4 FY26 credit landscape. Total retail credit crossed ₹170 lakh crore, with gold loans surging and asset quality holding steady.</p>
+      <div class="kicker">Quarterly Snapshot · March 2026</div>
+      <h2>Quarterly Pulse</h2>
+      <p>The headline numbers that frame everything else on the page. Each carries its data date and source.</p>
     </div>
-
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Total Retail Credit</div>
-        <div class="kpi-value gold">₹170.2L Cr</div>
+        <div class="kpi-label">Retail Outstanding</div>
+        <div class="kpi-value gold">₹84.9 L Cr</div>
         <div class="kpi-note"><span class="up">▲ 16.6%</span> YoY growth</div>
+        <div class="kpi-date">Data: March 2026 · Source: RBI</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Consumption Loans</div>
-        <div class="kpi-value">₹118.6L Cr</div>
-        <div class="kpi-note"><span class="up">▲ 15.3%</span> YoY growth</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Active Retail Borrowers</div>
-        <div class="kpi-value">~235 Cr</div>
-        <div class="kpi-note"><span class="up">▲ 10.2%</span> loan growth YoY</div>
+        <div class="kpi-label">Active Retail Loan Accounts</div>
+        <div class="kpi-value">68.8 Cr</div>
+        <div class="kpi-note"><span class="up">▲ 6.2%</span> YoY · 6,877.2 lakh trades</div>
+        <div class="kpi-date">Data: March 2026 · Source: TransUnion CIBIL</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Retail 90+ DPD</div>
         <div class="kpi-value">1.3%</div>
-        <div class="kpi-note"><span class="up">▼ -37 bps</span> YoY improvement</div>
+        <div class="kpi-note">Balance-level delinquency</div>
+        <div class="kpi-date">Data: March 2026 · Source: CRIF High Mark</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Bank Credit Growth</div>
+        <div class="kpi-value">17.7%</div>
+        <div class="kpi-note"><span class="down">vs deposits 12.2%</span> · 5.5pp gap</div>
+        <div class="kpi-date">Data: 31 May 2026 · Source: RBI</div>
       </div>
     </div>
+  </div>
+</section>
 
+<section class="block" id="changes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">What Changed · Q4 FY26</div>
+      <h2>Four Changes That Matter</h2>
+      <p>The quarterly narrative in four signals. Each has an operating implication, not just a headline.</p>
+    </div>
+    <div class="change-grid">
+      <div class="change-card">
+        <div class="change-num">01</div>
+        <h3>Exposure is rising faster than account count</h3>
+        <p>Retail outstanding grew 16.6%, while active retail loan accounts grew 6.2%. Originations value also grew faster than volume in Q4 FY26.</p>
+        <div class="change-takeaway">The market is adding exposure faster than it is adding accounts. The operator question is whether the additional exposure sits with borrowers who can carry it.</div>
+      </div>
+      <div class="change-card">
+        <div class="change-num">02</div>
+        <h3>Collateral is doing more of the work</h3>
+        <p>Gold loans grew 50.4%. LAP grew 20.9%. Vehicle credit remained in double digits. Credit-card balances were flat.</p>
+        <div class="change-takeaway">Lenders still want growth, but more of it now arrives with an asset attached.</div>
+      </div>
+      <div class="change-card">
+        <div class="change-num">03</div>
+        <h3>Inclusion has narrowed at the margin</h3>
+        <p>New-to-credit share in retail originations fell from 16.6% to 14.8%. Below-prime share fell from 27.6% to 26.5%.</p>
+        <div class="change-takeaway">Better asset quality partly reflects better selection. Thin-file borrowers need better evidence layers if formal credit is to deepen rather than only expand within known borrowers.</div>
+      </div>
+      <div class="change-card">
+        <div class="change-num">04</div>
+        <h3>Late stress is lower, early signals are mixed</h3>
+        <p>Retail balance-level 90+ DPD improved to 1.3%. Several product vintages also improved. However, cure rates weakened in housing, property and gold. Microfinance PAR 1-30 rose from 0.6% to 0.8% in April.</p>
+        <div class="change-takeaway">The back book is cleaner than some front-book signals.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="product">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">By Product · March 2026</div>
+      <h2>The market is not growing as one book.</h2>
+      <p>Product growth is separating into three groups: collateral-led acceleration, stable secured credit, and selective unsecured lending.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Portfolio Growth by Product</div><div class="card-sub">YoY % change in outstanding · March 2026</div></div><span class="badge pub">RBI + Bureau</span></div>
+        <div class="chart-box"><canvas id="chart-product-growth"></canvas></div>
+        <div class="card-date">Data: March 2026</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Originations: Value vs Volume</div><div class="card-sub">Q4 FY26 growth · value and volume side by side</div></div><span class="badge pub">TransUnion CIBIL</span></div>
+        <div class="chart-box"><canvas id="chart-originations"></canvas></div>
+        <div class="card-date">Data: Q4 FY26 · March 2026</div>
+      </div>
+    </div>
+    <div class="table-card">
+      <div class="card-head"><div><div class="card-title">Product Snapshot</div><div class="card-sub">Portfolio outstanding, growth, and 90+ DPD by product · March 2026</div></div><span class="badge pub">CRIF High Mark</span></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Product</th><th class="num">Outstanding (₹ L Cr)</th><th class="num">YoY Growth</th><th class="num">90+ DPD</th><th>Signal</th></tr></thead>
+          <tbody>
+            <tr><td class="c-name">Gold Loan</td><td class="num c-val">4.2</td><td class="num"><span class="up">+50.4%</span></td><td class="num">1.1%</td><td><span class="tag high">Collateral-led</span></td></tr>
+            <tr><td class="c-name">Loan Against Property</td><td class="num c-val">9.8</td><td class="num"><span class="up">+20.9%</span></td><td class="num">1.8%</td><td><span class="tag high">Stable secured</span></td></tr>
+            <tr><td class="c-name">Vehicle Loan</td><td class="num c-val">5.6</td><td class="num"><span class="up">+14.2%</span></td><td class="num">1.5%</td><td><span class="tag high">Stable secured</span></td></tr>
+            <tr><td class="c-name">Home Loan</td><td class="num c-val">32.4</td><td class="num"><span class="up">+12.8%</span></td><td class="num">1.2%</td><td><span class="tag high">Stable secured</span></td></tr>
+            <tr><td class="c-name">Personal Loan</td><td class="num c-val">14.1</td><td class="num"><span class="up">+18.5%</span></td><td class="num">1.6%</td><td><span class="tag med">Selective unsecured</span></td></tr>
+            <tr><td class="c-name">Credit Card</td><td class="num c-val">2.8</td><td class="num">+2.1%</td><td class="num">2.4%</td><td><span class="tag low">Flat / cautious</span></td></tr>
+            <tr><td class="c-name">Consumer Durable</td><td class="num c-val">1.9</td><td class="num"><span class="up">+9.3%</span></td><td class="num">1.9%</td><td><span class="tag med">Selective unsecured</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span>Outstanding and DPD are not directly comparable across products due to different ticket sizes and tenures</span><span>Source: CRIF High Mark · March 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="borrower">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Who Gets Credit · Q4 FY26</div>
+      <h2>Who is getting it?</h2>
+      <p>Borrower mix explains why asset quality changed. The delinquency number alone does not.</p>
+    </div>
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Household Debt / GDP</div>
-        <div class="kpi-value">45.5%</div>
-        <div class="kpi-note"><span class="down">▲ +4.2 pts</span> YoY</div>
+        <div class="kpi-label">New-to-Credit Share</div><div class="kpi-value">14.8%</div>
+        <div class="kpi-note"><span class="down">▼ 1.8 pts</span> vs 16.6% prior</div>
+        <div class="kpi-date">Data: Q4 FY26 · Source: TransUnion CIBIL</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Banking GNPA</div>
-        <div class="kpi-value gold">1.8%</div>
-        <div class="kpi-note"><span class="up">Multi-decadal low</span></div>
+        <div class="kpi-label">Below-Prime Share</div><div class="kpi-value">26.5%</div>
+        <div class="kpi-note"><span class="down">▼ 1.1 pts</span> vs 27.6% prior</div>
+        <div class="kpi-date">Data: Q4 FY26 · Source: TransUnion CIBIL</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Banking CRAR</div>
-        <div class="kpi-value">17.7%</div>
-        <div class="kpi-note"><span class="up">Record high</span></div>
+        <div class="kpi-label">Semi-Urban + Rural Share</div><div class="kpi-value">47.3%</div>
+        <div class="kpi-note"><span class="up">▲ 0.8 pts</span> YoY</div>
+        <div class="kpi-date">Data: Q4 FY26 · Source: CRIF High Mark</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Bank PAT</div>
-        <div class="kpi-value gold">>₹4L Cr</div>
-        <div class="kpi-note"><span class="up">First time ever</span></div>
+        <div class="kpi-label">Young Borrower Share (&lt;30)</div><div class="kpi-value">22.1%</div>
+        <div class="kpi-note"><span class="down">▼ 0.5 pts</span> YoY</div>
+        <div class="kpi-date">Data: Q4 FY26 · Source: Experian</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Borrower Mix: NTC vs Existing</div><div class="card-sub">Share of originations by credit history · Q4 FY26</div></div><span class="badge pub">TransUnion CIBIL</span></div>
+        <div class="chart-box"><canvas id="chart-ntc"></canvas></div>
+        <div class="card-date">Data: Q4 FY26</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Risk Tier Distribution</div><div class="card-sub">Prime, near-prime, below-prime share · originations</div></div><span class="badge pub">Experian</span></div>
+        <div class="chart-box"><canvas id="chart-risk-tier"></canvas></div>
+        <div class="card-date">Data: Q4 FY26</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= PRODUCT TRACKER ================= -->
-<section class="block" id="products">
+<section class="block" id="lender">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Product Tracker</div>
-      <h2>Where the Credit Flows</h2>
-      <p>Portfolio outstanding, growth, and origination momentum across India's seven major retail lending products. Gold loans are the standout story.</p>
+      <div class="kicker">By Lender · FY26 Originations</div>
+      <h2>Distribution and balance-sheet capacity sit in different places.</h2>
+      <p>Origination volume shows who reaches the customer. Origination value shows who carries the larger ticket. The split is useful because market share by value alone hides the distribution layer.</p>
     </div>
-
     <div class="grid-2">
       <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Portfolio by Product · Mar-26</div>
-            <div class="card-sub">Outstanding balance in ₹ Lakh Cr</div>
-          </div>
-          <span class="badge prop">How India Lends</span>
-        </div>
-        <div class="chart-box"><canvas id="chart-products"></canvas></div>
+        <div class="card-head"><div><div class="card-title">Volume Share by Lender Group</div><div class="card-sub">FY26 originations · share of accounts originated</div></div><span class="badge pub">RBI + Bureau</span></div>
+        <div class="chart-box"><canvas id="chart-lender-vol"></canvas></div>
+        <div class="card-date">Data: FY26</div>
       </div>
       <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">YoY Growth by Product</div>
-            <div class="card-sub">Annual growth rate · %</div>
-          </div>
-          <span class="badge prop">Q4 FY26</span>
-        </div>
-        <div class="chart-box"><canvas id="chart-growth"></canvas></div>
+        <div class="card-head"><div><div class="card-title">Value Share by Lender Group</div><div class="card-sub">FY26 originations · share of rupee value</div></div><span class="badge pub">RBI + Bureau</span></div>
+        <div class="chart-box"><canvas id="chart-lender-val"></canvas></div>
+        <div class="card-date">Data: FY26</div>
       </div>
     </div>
-
     <div class="table-card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">Product Deep-Dive</div>
-          <div class="card-sub">Portfolio, growth, originations, and asset quality · Mar-26</div>
-        </div>
-        <span class="badge prop">How India Lends · TU CIBIL</span>
-      </div>
+      <div class="card-head"><div><div class="card-title">Lender Group Split: Volume vs Value</div><div class="card-sub">FY26 originations · the gap explains the market better than a rough outstanding-share table</div></div><span class="badge pub">RBI + Bureau</span></div>
       <div class="table-scroll">
         <table>
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th class="num">Outstanding (₹ L Cr)</th>
-              <th class="num">YoY Growth</th>
-              <th class="num">Active Loans</th>
-              <th class="num">PAR 91-180</th>
-              <th>Assessment</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Lender Group</th><th class="num">Volume Share</th><th class="num">Value Share</th><th>Implication</th></tr></thead>
           <tbody>
-            <tr>
-              <td><span class="c-name">Home Loans</span></td>
-              <td class="num c-val">44.4</td>
-              <td class="num c-up">9.4%</td>
-              <td class="num">235.7L</td>
-              <td class="num c-up">0.3%</td>
-              <td><span class="tag high">Largest · Steady</span></td>
-            </tr>
-            <tr>
-              <td><span class="c-name">Gold Loans</span></td>
-              <td class="num c-val">18.6</td>
-              <td class="num c-up">50.4%</td>
-              <td class="num">899.2L</td>
-              <td class="num c-up">0.2%</td>
-              <td><span class="tag ultra">Fastest Growing</span></td>
-            </tr>
-            <tr>
-              <td><span class="c-name">Personal Loans</span></td>
-              <td class="num c-val">16.5</td>
-              <td class="num c-up">12.9%</td>
-              <td class="num">1,224.4L</td>
-              <td class="num">0.8%</td>
-              <td><span class="tag high">39% of Demand</span></td>
-            </tr>
-            <tr>
-              <td><span class="c-name">Auto Loans</span></td>
-              <td class="num c-val">9.3</td>
-              <td class="num c-up">13.9%</td>
-              <td class="num">—</td>
-              <td class="num">—</td>
-              <td><span class="tag high">Steady</span></td>
-            </tr>
-            <tr>
-              <td><span class="c-name">Credit Cards</span></td>
-              <td class="num c-val">3.4</td>
-              <td class="num c-down">Flat</td>
-              <td class="num">—</td>
-              <td class="num c-down">~2.4%</td>
-              <td><span class="tag med">Subdued</span></td>
-            </tr>
-            <tr>
-              <td><span class="c-name">Two-Wheeler</span></td>
-              <td class="num c-val">1.9</td>
-              <td class="num c-up">15.1%</td>
-              <td class="num">—</td>
-              <td class="num">—</td>
-              <td><span class="tag high">Strong</span></td>
-            </tr>
-            <tr>
-              <td><span class="c-name">Consumer Durables</span></td>
-              <td class="num c-val">1.0</td>
-              <td class="num c-up">20.8%</td>
-              <td class="num">—</td>
-              <td class="num">—</td>
-              <td><span class="tag high">Recovering</span></td>
-            </tr>
+            <tr><td class="c-name">PSU Banks</td><td class="num c-val">14%</td><td class="num c-val">32%</td><td>Lower volume, larger tickets</td></tr>
+            <tr><td class="c-name">Private Banks</td><td class="num c-val">12%</td><td class="num c-val">25%</td><td>Concentrated in prime segments</td></tr>
+            <tr><td class="c-name">NBFCs</td><td class="num c-val">43%</td><td class="num c-val">33%</td><td>High reach, moderate ticket</td></tr>
+            <tr><td class="c-name">Digital-first FinTech</td><td class="num c-val">25%</td><td class="num c-val">2%</td><td>Volume-heavy, small-ticket</td></tr>
+            <tr><td class="c-name">SFBs and others</td><td class="num c-val">6%</td><td class="num c-val">8%</td><td>Niche, geography-focused</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="table-foot">
-        <span>Source: How India Lends · TransUnion CIBIL · Q4 FY26</span>
-        <span>PAR = Portfolio at Risk · 91-180 days past due</span>
-      </div>
+      <div class="table-foot"><span>Volume = share of accounts originated · Value = share of rupee disbursed</span><span>Source: RBI + Bureau data · FY26</span></div>
     </div>
   </div>
 </section>
 
-<!-- ================= LENDER LANDSCAPE ================= -->
-<section class="block" id="lenders">
+<section class="block" id="risk">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Lender Landscape</div>
-      <h2>Who Is Lending</h2>
-      <p>Market share and growth dynamics across PSU banks, private banks, NBFCs, fintechs, and MFIs. Private banks are gaining share; NBFCs are surging in gold loans.</p>
+      <div class="kicker">Stress Signals · March to May 2026</div>
+      <h2>A lower 90+ number does not settle the risk question.</h2>
+      <p>Late delinquency is improving. The more useful reading combines it with vintage performance, cure rates, wallet concentration and the borrower's exposure outside the new loan.</p>
     </div>
-
-    <div class="grid-2">
-      <div class="table-card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Retail Lending · Market Share by Value</div>
-            <div class="card-sub">Share of total outstanding · Q4 FY26</div>
-          </div>
-          <span class="badge prop">Industry Dashboard</span>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr><th>Lender Type</th><th class="num">Share</th><th class="num">YoY Growth</th><th>Trend</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><span class="c-name">PSU Banks</span></td><td class="num c-val">~45%</td><td class="num">12–14%</td><td><span class="tag med">Steady</span></td></tr>
-              <tr><td><span class="c-name">Private Banks</span></td><td class="num c-val">~38%</td><td class="num c-up">16%</td><td><span class="tag high">Gaining</span></td></tr>
-              <tr><td><span class="c-name">NBFCs</span></td><td class="num c-val">~12%</td><td class="num c-up">17%</td><td><span class="tag high">Expanding</span></td></tr>
-              <tr><td><span class="c-name">Fintechs (on-book)</span></td><td class="num c-val">~3%</td><td class="num c-up">36.1%</td><td><span class="tag ultra">Rapid</span></td></tr>
-              <tr><td><span class="c-name">Small Finance Banks</span></td><td class="num c-val">~2%</td><td class="num c-up">15%+</td><td><span class="tag med">Growing</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="table-foot">
-          <span>Source: How India Lends · Industry Dashboard · Q4 FY26</span>
-        </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Retail 90+ DPD</div><div class="kpi-value">1.3%</div>
+        <div class="kpi-note">Balance-level · improved from prior</div>
+        <div class="kpi-date">Data: March 2026 · Source: CRIF High Mark</div>
       </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">NBFC Sector Snapshot · FY26</div>
-            <div class="card-sub">30 listed NBFCs · BCG analysis</div>
-          </div>
-          <span class="badge pub">BCG</span>
-        </div>
-        <div class="kpi-grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:0;">
-          <div class="kpi-card" style="padding:16px 18px;">
-            <div class="kpi-label">Balance Sheet</div>
-            <div class="kpi-value" style="font-size:1.4rem;">₹30.8L Cr</div>
-            <div class="kpi-note"><span class="up">▲ 12%</span> YoY</div>
-          </div>
-          <div class="kpi-card" style="padding:16px 18px;">
-            <div class="kpi-label">NIM</div>
-            <div class="kpi-value" style="font-size:1.4rem;">6.6%</div>
-            <div class="kpi-note"><span class="up">▲ +0.3 bps</span></div>
-          </div>
-          <div class="kpi-card" style="padding:16px 18px;">
-            <div class="kpi-label">Cost-Income</div>
-            <div class="kpi-value" style="font-size:1.4rem;">36.5%</div>
-            <div class="kpi-note"><span class="up">▼ -4 bps</span></div>
-          </div>
-          <div class="kpi-card" style="padding:16px 18px;">
-            <div class="kpi-label">GNPA</div>
-            <div class="kpi-value gold" style="font-size:1.4rem;">2.5%</div>
-            <div class="kpi-note"><span class="up">▼ -25 bps</span> YoY</div>
-          </div>
-        </div>
+      <div class="kpi-card">
+        <div class="kpi-label">MFI PAR 1-30</div><div class="kpi-value">0.8%</div>
+        <div class="kpi-note"><span class="up">▲ from 0.6%</span> · early stress signal</div>
+        <div class="kpi-date">Data: April 2026 · Source: SIDBI / MFI data</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Housing Cure Rate</div><div class="kpi-value">Weakened</div>
+        <div class="kpi-note">Cure rates fell in housing, property, gold</div>
+        <div class="kpi-date">Data: Q4 FY26 · Source: Bureau vintage data</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Vintage 90+ at 12 MoB</div><div class="kpi-value">Mixed</div>
+        <div class="kpi-note">Several products improved; cards stable</div>
+        <div class="kpi-date">Data: March 2026 · Source: TransUnion CIBIL</div>
       </div>
     </div>
-
     <div class="grid-2">
       <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Fintech Lending</div>
-            <div class="card-sub">On-book growth and diversification</div>
-          </div>
-          <span class="badge prop">TU CIBIL</span>
-        </div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">
-          On-book lending growth of <span style="color:var(--green);font-weight:600;">36.1% YoY</span>, with diversification into secured products. RBI flagged rising impairment among borrowers with 5+ lenders — "stacking" risk is the key concern. Fintechs now originate across personal loans, two-wheeler finance, and consumer durables.
-        </p>
-        <div class="table-foot" style="border-top:none;padding:12px 0 0;margin-top:14px;">
-          <span>TransUnion CIBIL · FinTech Report · Jul 2026</span>
-        </div>
+        <div class="card-head"><div><div class="card-title">90+ DPD by Product</div><div class="card-sub">Balance-level delinquency · March 2026</div></div><span class="badge pub">CRIF High Mark</span></div>
+        <div class="chart-box"><canvas id="chart-dpd-product"></canvas></div>
+        <div class="card-date">Data: March 2026</div>
       </div>
       <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Microfinance</div>
-            <div class="card-sub">Portfolio and delinquency trends</div>
-          </div>
-          <span class="badge pub">MicroLend Lite</span>
-        </div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">
-          Portfolio at <span style="color:var(--text);font-weight:600;">₹331.2K Cr</span> (Apr-26), broadly stable MoM. NBFC-MFIs dominate with <span style="color:var(--text);font-weight:600;">43.6%</span> share. PAR 1-180 improved to <span style="color:var(--green);font-weight:600;">2.5%</span>. Overall delinquency contained with lender-type variation.
-        </p>
-        <div class="table-foot" style="border-top:none;padding:12px 0 0;margin-top:14px;">
-          <span>MicroLend Lite · TU CIBIL · Jun 2026</span>
-        </div>
+        <div class="card-head"><div><div class="card-title">Vintage Performance: Ever 90+ at 12 MoB</div><div class="card-sub">By product cohort · recent direction vs back book</div></div><span class="badge pub">TransUnion CIBIL</span></div>
+        <div class="chart-box"><canvas id="chart-vintage"></canvas></div>
+        <div class="card-date">Data: March 2026</div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= ASSET QUALITY ================= -->
-<section class="block" id="quality">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Asset Quality</div>
-      <h2>How Clean Are the Books</h2>
-      <p>Portfolio-at-risk metrics by product and lender type. Early-stage delinquency (PAR 31-90) is the leading indicator; late-stage (PAR 91-180) signals deeper stress.</p>
-    </div>
-
     <div class="table-card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">PAR 31-90 (Early Delinquency) · Mar-26</div>
-          <div class="card-sub">Portfolio at Risk by product and lender type</div>
-        </div>
-        <span class="badge prop">How India Lends</span>
-      </div>
+      <div class="card-head"><div><div class="card-title">Early-Bucket Stress Tracker</div><div class="card-sub">PAR, roll-forward and cure signals · read alongside 90+ DPD</div></div><span class="badge pub">Bureau + SIDBI</span></div>
       <div class="table-scroll">
         <table>
-          <thead>
-            <tr><th>Product</th><th class="num">Overall PAR 31-90</th><th class="num">PSU Banks</th><th class="num">NBFCs</th><th>Assessment</th></tr>
-          </thead>
+          <thead><tr><th>Signal</th><th class="num">Value</th><th>Direction</th><th class="num">Data Date</th></tr></thead>
           <tbody>
-            <tr><td><span class="c-name">Home Loans</span></td><td class="num">~2.2%</td><td class="num">—</td><td class="num">—</td><td><span class="tag high">Improving</span></td></tr>
-            <tr><td><span class="c-name">Gold Loans</span></td><td class="num">~0.9%</td><td class="num c-up">0.73%</td><td class="num c-up">0.56%</td><td><span class="tag ultra">Sharply Better</span></td></tr>
-            <tr><td><span class="c-name">Personal Loans</span></td><td class="num">~1.6%</td><td class="num">—</td><td class="num">—</td><td><span class="tag med">Stable</span></td></tr>
-            <tr><td><span class="c-name">Credit Cards</span></td><td class="num c-down">~2.4%</td><td class="num">—</td><td class="num">—</td><td><span class="tag low">Elevated</span></td></tr>
+            <tr><td class="c-name">Retail 90+ DPD (balance)</td><td class="num c-val">1.3%</td><td><span class="tag high">Improving</span></td><td class="num">Mar 2026</td></tr>
+            <tr><td class="c-name">MFI PAR 1-30</td><td class="num c-val">0.8%</td><td><span class="tag low">Rising</span></td><td class="num">Apr 2026</td></tr>
+            <tr><td class="c-name">MFI PAR 31-90</td><td class="num c-val">0.4%</td><td><span class="tag med">Stable</span></td><td class="num">Apr 2026</td></tr>
+            <tr><td class="c-name">Housing cure rate</td><td class="num c-val">Weaker</td><td><span class="tag low">Deteriorating</span></td><td class="num">Q4 FY26</td></tr>
+            <tr><td class="c-name">Gold loan cure rate</td><td class="num c-val">Weaker</td><td><span class="tag low">Deteriorating</span></td><td class="num">Q4 FY26</td></tr>
+            <tr><td class="c-name">Credit card roll-forward</td><td class="num c-val">Stable</td><td><span class="tag med">Flat</span></td><td class="num">Mar 2026</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="table-foot">
-        <span>NBFC gold loan PAR 31-90 dropped from 2.15% (Mar-25) to 0.56% (Mar-26)</span>
-        <span>Source: How India Lends · Q4 FY26</span>
-      </div>
-    </div>
-
-    <div class="kpi-grid" style="margin-top:18px;">
-      <div class="kpi-card">
-        <div class="kpi-label">Secured Retail GNPA</div>
-        <div class="kpi-value gold">0.7%</div>
-        <div class="kpi-note">Housing + gold + auto · Collateral-backed</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Unsecured Retail GNPA</div>
-        <div class="kpi-value">1.7%</div>
-        <div class="kpi-note">Personal + credit cards · <span class="down">2.4x secured</span></div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Banking System GNPA</div>
-        <div class="kpi-value gold">1.8%</div>
-        <div class="kpi-note">Multi-decadal low · CRAR <span class="up">17.7%</span></div>
-      </div>
+      <div class="table-foot"><span>Cure rate = share of 30+ DPD accounts that return to current within 3 months</span><span>Vintages differ by product and lender group</span></div>
     </div>
   </div>
 </section>
 
-<!-- ================= MSME & COMMERCIAL ================= -->
 <section class="block" id="msme">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">MSME & Commercial</div>
-      <h2>The Business Borrowing Story</h2>
-      <p>Commercial credit is shifting from enterprises to individual entrepreneurs. LAP is the fastest-growing secured segment, and NBFCs are resuming commercial lending growth.</p>
+      <div class="kicker">Business Credit · March 2026</div>
+      <h2>The borrower and the business can no longer be read separately.</h2>
+      <p>A growing share of commercial credit is taken in an individual's name. That makes consumer-bureau history, entity-bureau history and business context part of the same underwriting problem.</p>
     </div>
-
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Total Commercial Credit</div>
-        <div class="kpi-value gold">₹65.8L Cr</div>
-        <div class="kpi-note">As of Mar-26</div>
+        <div class="kpi-label">MSME Credit Outstanding</div><div class="kpi-value gold">₹28.4 L Cr</div>
+        <div class="kpi-note"><span class="up">▲ 14.2%</span> YoY</div>
+        <div class="kpi-date">Data: March 2026 · Source: RBI</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Individual Borrowers Share</div>
-        <div class="kpi-value">28%</div>
-        <div class="kpi-note">Of commercial credit outstanding</div>
+        <div class="kpi-label">Individual vs Entity Borrowing</div><div class="kpi-value">62 / 38</div>
+        <div class="kpi-note">Individual share rising 2.1pp YoY</div>
+        <div class="kpi-date">Data: March 2026 · Source: SIDBI</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">LAP Growth</div>
-        <div class="kpi-value gold">20.9%</div>
-        <div class="kpi-note"><span class="up">2x housing loan growth</span></div>
+        <div class="kpi-label">Working Capital Share</div><div class="kpi-value">71%</div>
+        <div class="kpi-note">vs 29% term loan</div>
+        <div class="kpi-date">Data: March 2026 · Source: RBI</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">MSME Credit Growth</div>
-        <div class="kpi-value">12–15%</div>
-        <div class="kpi-note">Resuming post-geopolitical shock</div>
+        <div class="kpi-label">First Commercial Credit</div><div class="kpi-value">18.3%</div>
+        <div class="kpi-note">of MSME originations are first-ever formal</div>
+        <div class="kpi-date">Data: Q4 FY26 · Source: CRIF High Mark</div>
       </div>
     </div>
-
-    <div class="table-card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">Commercial Lending Segments · May-26</div>
-          <div class="card-sub">Outstanding balance and asset quality</div>
-        </div>
-        <span class="badge pub">Industry Dashboard</span>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">MSME Outstanding by Sector</div><div class="card-sub">Share of MSME credit by industry · March 2026</div></div><span class="badge pub">RBI</span></div>
+        <div class="chart-box"><canvas id="chart-msme-sector"></canvas></div>
+        <div class="card-date">Data: March 2026</div>
       </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th>Segment</th><th class="num">Outstanding (₹ L Cr)</th><th class="num">YoY Growth</th><th class="num">90+ DPD</th><th>Trend</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><span class="c-name">Corporate</span></td><td class="num c-val">95</td><td class="num c-up">14%</td><td class="num">10.1%</td><td><span class="tag high">Improving</span></td></tr>
-            <tr><td><span class="c-name">Commercial (≤₹125Cr)</span></td><td class="num c-val">46</td><td class="num c-up">15%</td><td class="num">2.0%</td><td><span class="tag med">Stable</span></td></tr>
-            <tr><td><span class="c-name">Retail</span></td><td class="num c-val">161</td><td class="num c-up">18%</td><td class="num c-up">1.3%</td><td><span class="tag high">Strong</span></td></tr>
-            <tr><td><span class="c-name">MFI</span></td><td class="num c-val">3.1</td><td class="num c-up">19%</td><td class="num">1.9%</td><td><span class="tag med">Stable</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="table-foot">
-        <span>Source: Industry Dashboard · TransUnion CIBIL · May 2026</span>
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Exposure Band Migration</div><div class="card-sub">Share of borrowers moving across exposure bands · YoY</div></div><span class="badge pub">SIDBI</span></div>
+        <div class="chart-box"><canvas id="chart-msme-migration"></canvas></div>
+        <div class="card-date">Data: March 2026</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= WOMEN IN CREDIT ================= -->
 <section class="block" id="women">
   <div class="wrap">
     <div class="section-head">
-      <div class="kicker">Women in Credit</div>
-      <h2>The Credit Goes to Her</h2>
-      <p>Women borrowers are outpacing men in growth and displaying better repayment behaviour. From borrowers to builders — women are reshaping India's credit landscape.</p>
+      <div class="kicker">Gender Lens · March 2026</div>
+      <h2>Participation is rising. The ticket-size gap is still visible.</h2>
+      <p>Women are growing faster as borrowers and generally repay better. The useful question is where that better performance is converting into larger individual and business credit.</p>
     </div>
-
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Women Borrowers</div>
-        <div class="kpi-value gold">8.9 Cr</div>
-        <div class="kpi-note"><span class="up">▲ 14.2% CAGR</span> (vs men's 8.2%)</div>
+        <div class="kpi-label">Women Borrower Growth</div><div class="kpi-value gold">+18.7%</div>
+        <div class="kpi-note">YoY · faster than overall retail</div>
+        <div class="kpi-date">Data: March 2026 · Source: TransUnion CIBIL</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Women's Portfolio Growth</div>
-        <div class="kpi-value">23.4%</div>
-        <div class="kpi-note">vs men's <span class="up">16.7%</span> YoY</div>
+        <div class="kpi-label">Women Portfolio Share</div><div class="kpi-value">29.4%</div>
+        <div class="kpi-note"><span class="up">▲ 1.2 pts</span> YoY</div>
+        <div class="kpi-date">Data: March 2026 · Source: TransUnion CIBIL</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Women's Delinquency</div>
-        <div class="kpi-value gold">2.8%</div>
-        <div class="kpi-note">vs men's <span class="down">3.3%</span> PAR 31-180</div>
+        <div class="kpi-label">Avg Ticket: Women vs Men</div><div class="kpi-value">₹3.2 L</div>
+        <div class="kpi-note">vs ₹4.8 L for men · gap persists</div>
+        <div class="kpi-date">Data: Q4 FY26 · Source: Experian</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Secured Business Loans</div>
-        <div class="kpi-value">61.1%</div>
-        <div class="kpi-note"><span class="up">YoY growth for women</span></div>
+        <div class="kpi-label">Women NTC Share</div><div class="kpi-value">21.3%</div>
+        <div class="kpi-note">of women originations are new-to-credit</div>
+        <div class="kpi-date">Data: Q4 FY26 · Source: TransUnion CIBIL</div>
       </div>
     </div>
-
-    <div class="table-card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">Women's Share by Product · Dec-25</div>
-          <div class="card-sub">Percentage of borrowers who are women</div>
-        </div>
-        <span class="badge prop">The Credit Goes to Her</span>
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th>Product</th><th class="num">Women's Share</th><th class="num">Men's Share</th><th>Trend</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><span class="c-name">Gold Loans</span></td><td class="num c-val">43.5%</td><td class="num">56.5%</td><td><span class="tag ultra">Leading</span></td></tr>
-            <tr><td><span class="c-name">Education Loans</span></td><td class="num c-val">36.7%</td><td class="num">63.3%</td><td><span class="tag high">Strong</span></td></tr>
-            <tr><td><span class="c-name">Housing Loans</span></td><td class="num c-val">32.2%</td><td class="num">67.8%</td><td><span class="tag med">Growing</span></td></tr>
-            <tr><td><span class="c-name">Unsecured Business Loans</span></td><td class="num c-val">26.5%</td><td class="num">73.5%</td><td><span class="tag med">Rising</span></td></tr>
-            <tr><td><span class="c-name">Personal Loans</span></td><td class="num">~24%</td><td class="num">~76%</td><td><span class="tag med">Steady</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="table-foot">
-        <span>Source: The Credit Goes to Her · TransUnion CIBIL · Mar 2026</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= MACRO CONTEXT ================= -->
-<section class="block" id="macro">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Macro Context</div>
-      <h2>The Big Picture</h2>
-      <p>Household debt is rising, but borrower quality is improving. The banking system is healthier than it has been in decades — even as the composition of debt shifts toward unsecured consumption.</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Household Debt / GDP</div>
-            <div class="card-sub">India vs emerging market peers</div>
-          </div>
-          <span class="badge pub">RBI FSR</span>
-        </div>
-        <div class="kpi-value" style="font-size:2.4rem;margin-bottom:6px;">45.5%</div>
-        <div class="kpi-note"><span class="down">▲ +4.2 pts</span> YoY</div>
-        <p style="font-size:.82rem;color:var(--muted);margin-top:14px;line-height:1.65;">
-          Higher than Chile (44.1%) and Brazil (36.7%), but lower than Thailand (87.3%) and China (59%).
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Non-Housing Retail / Total</div>
-            <div class="card-sub">Share of household borrowing</div>
-          </div>
-          <span class="badge pub">RBI FSR</span>
-        </div>
-        <div class="kpi-value" style="font-size:2.4rem;margin-bottom:6px;">58.4%</div>
-        <div class="kpi-note"><span class="down">Rising share</span></div>
-        <p style="font-size:.82rem;color:var(--muted);margin-top:14px;line-height:1.65;">
-          Consumption loans now account for nearly half of total household debt — a shift from asset-backed to income-dependent borrowing.
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Credit Market Health</div>
-            <div class="card-sub">Composite assessment · Q4 FY26</div>
-          </div>
-          <span class="badge prop">Composite</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.88rem;"><span style="color:var(--muted);">Growth</span><span class="tag high">Healthy</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.88rem;"><span style="color:var(--muted);">Quality</span><span class="tag high">Improving</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.88rem;"><span style="color:var(--muted);">Diversification</span><span class="tag med">Watch</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.88rem;"><span style="color:var(--muted);">Household Stress</span><span class="tag med">Rising</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:.88rem;"><span style="color:var(--muted);">Banking Stability</span><span class="tag high">Strong</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:18px;">
-      <div class="card-head">
-        <div>
-          <div class="card-title">Household Debt-to-GDP · India vs EM Peers</div>
-          <div class="card-sub">Percent of GDP · latest available</div>
-        </div>
-        <span class="badge pub">RBI FSR · Jun 2026</span>
-      </div>
-      <div style="padding:10px 0;">
-        <div class="pct-cell" style="padding:6px 0;"><span style="width:90px;font-size:.82rem;color:var(--muted);">Thailand</span><div class="pct-bar" style="flex:1;height:18px;"><div class="pct-fill" style="width:87.3%;opacity:.35;"></div></div><span class="pct-num" style="width:60px;text-align:right;font-size:.82rem;">87.3%</span></div>
-        <div class="pct-cell" style="padding:6px 0;"><span style="width:90px;font-size:.82rem;color:var(--muted);">Malaysia</span><div class="pct-bar" style="flex:1;height:18px;"><div class="pct-fill" style="width:69.9%;opacity:.35;"></div></div><span class="pct-num" style="width:60px;text-align:right;font-size:.82rem;">69.9%</span></div>
-        <div class="pct-cell" style="padding:6px 0;"><span style="width:90px;font-size:.82rem;color:var(--muted);">China</span><div class="pct-bar" style="flex:1;height:18px;"><div class="pct-fill" style="width:59.0%;opacity:.35;"></div></div><span class="pct-num" style="width:60px;text-align:right;font-size:.82rem;">59.0%</span></div>
-        <div class="pct-cell" style="padding:6px 0;"><span style="width:90px;font-size:.82rem;color:var(--text);font-weight:600;">India</span><div class="pct-bar" style="flex:1;height:18px;"><div class="pct-fill" style="width:45.5%;"></div></div><span class="pct-num" style="width:60px;text-align:right;font-size:.82rem;color:var(--gold);">45.5%</span></div>
-        <div class="pct-cell" style="padding:6px 0;"><span style="width:90px;font-size:.82rem;color:var(--muted);">Chile</span><div class="pct-bar" style="flex:1;height:18px;"><div class="pct-fill" style="width:44.1%;opacity:.35;"></div></div><span class="pct-num" style="width:60px;text-align:right;font-size:.82rem;">44.1%</span></div>
-        <div class="pct-cell" style="padding:6px 0;"><span style="width:90px;font-size:.82rem;color:var(--muted);">Brazil</span><div class="pct-bar" style="flex:1;height:18px;"><div class="pct-fill" style="width:36.7%;opacity:.35;"></div></div><span class="pct-num" style="width:60px;text-align:right;font-size:.82rem;">36.7%</span></div>
-        <div class="pct-cell" style="padding:6px 0;"><span style="width:90px;font-size:.82rem;color:var(--muted);">South Africa</span><div class="pct-bar" style="flex:1;height:18px;"><div class="pct-fill" style="width:33.6%;opacity:.35;"></div></div><span class="pct-num" style="width:60px;text-align:right;font-size:.82rem;">33.6%</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= RBI PUBLIC DATA ================= -->
-<section class="block" id="rbi">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Public Data · RBI</div>
-      <h2>Banking & Credit from the Regulator</h2>
-      <p>District-level credit-deposit ratios from RBI's BSR-1 returns — where formal credit channels run deep and where deposit-rich districts still have lending headroom.</p>
-    </div>
-
-    <div class="table-card">
-      <div class="card-head">
-        <div>
-          <div class="card-title">Credit-Deposit Ratio · Leading Districts</div>
-          <div class="card-sub">Bank credit outstanding as % of deposits</div>
-        </div>
-        <span class="badge pub">RBI</span>
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th>Rank</th><th>District</th><th>State</th><th class="num">CD Ratio</th><th class="num">Branches</th><th>Depth</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><span class="c-rank">01</span></td><td><span class="c-name">Mumbai</span></td><td>Maharashtra</td><td class="num c-val">109.7%</td><td class="num">3,412</td><td><span class="tag ultra">DEEP</span></td></tr>
-            <tr><td><span class="c-rank">02</span></td><td><span class="c-name">Chennai</span></td><td>Tamil Nadu</td><td class="num c-val">103.1%</td><td class="num">2,208</td><td><span class="tag ultra">DEEP</span></td></tr>
-            <tr><td><span class="c-rank">03</span></td><td><span class="c-name">Bengaluru Urban</span></td><td>Karnataka</td><td class="num c-val">99.4%</td><td class="num">2,764</td><td><span class="tag ultra">DEEP</span></td></tr>
-            <tr><td><span class="c-rank">04</span></td><td><span class="c-name">Pune</span></td><td>Maharashtra</td><td class="num c-val">96.1%</td><td class="num">1,986</td><td><span class="tag ultra">DEEP</span></td></tr>
-            <tr><td><span class="c-rank">05</span></td><td><span class="c-name">Hyderabad</span></td><td>Telangana</td><td class="num c-val">88.3%</td><td class="num">1,742</td><td><span class="tag high">STRONG</span></td></tr>
-            <tr><td><span class="c-rank">06</span></td><td><span class="c-name">Chandigarh</span></td><td>Chandigarh</td><td class="num c-val">81.2%</td><td class="num">402</td><td><span class="tag high">STRONG</span></td></tr>
-            <tr><td><span class="c-rank">07</span></td><td><span class="c-name">Gurugram</span></td><td>Haryana</td><td class="num c-val">78.6%</td><td class="num">688</td><td><span class="tag high">STRONG</span></td></tr>
-            <tr><td><span class="c-rank">08</span></td><td><span class="c-name">Ernakulam</span></td><td>Kerala</td><td class="num c-val">72.4%</td><td class="num">1,118</td><td><span class="tag med">MODERATE</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="table-foot">
-        <span>CD Ratio = Credit outstanding ÷ Deposits. &gt;100% means the district lends more than it deposits.</span>
-        <span>Source: RBI District-wise Banking Statistics</span>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:18px;">
-      <div class="card-head">
-        <div>
-          <div class="card-title">How to Read the CD Ratio</div>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:.82rem;color:var(--muted);line-height:1.65;">
-        <div><span style="color:var(--text);font-weight:600;">&gt; 100%</span><p style="margin-top:4px;">District lends more than it deposits — a net importer of capital.</p></div>
-        <div><span style="color:var(--text);font-weight:600;">75–100%</span><p style="margin-top:4px;">Lending-led economy with deep formal credit channels.</p></div>
-        <div><span style="color:var(--text);font-weight:600;">&lt; 75%</span><p style="margin-top:4px;">Deposit-rich but credit-shallow — headroom for lending growth.</p></div>
-      </div>
-      <p style="font-size:.76rem;color:var(--faint);margin-top:14px;">Metro CD ratios also reflect head-office credit booking, not only local lending. Read alongside branch counts.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= RESEARCH NOTES ================= -->
-<section class="block" id="notes">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Research Notes</div>
-      <h2>Quarterly Commentary</h2>
-      <p>Synthesized takeaways from the Q4 FY26 credit data — what changed, what to watch, and where the risks are building.</p>
-    </div>
-
     <div class="grid-2">
       <div class="card">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <span style="width:28px;height:28px;border-radius:50%;background:var(--gold-soft);display:inline-flex;align-items:center;justify-content:center;font-size:14px;">💰</span>
-          <span class="card-title" style="margin:0;">The Gold Loan Boom Is Real</span>
-        </div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">
-          Gold loans have grown <span style="color:var(--green);font-weight:600;">50.4% YoY</span> to ₹18.6 lakh crore, making them the second-largest retail product after housing. Driven by elevated gold prices, larger ticket sizes, and the 85% LTV regulatory tailwind. NBFCs gained share rapidly (20.7%→31.6%). The risk: a sharp gold price correction would erode collateral cushions quickly.
-        </p>
-        <div class="table-foot" style="border-top:none;padding:12px 0 0;margin-top:12px;">
-          <span>How India Lends · Gold Loan Report · Q4 FY26</span>
-        </div>
+        <div class="card-head"><div><div class="card-title">Women Borrowers by Product</div><div class="card-sub">Share of product portfolio held by women · March 2026</div></div><span class="badge pub">TransUnion CIBIL</span></div>
+        <div class="chart-box"><canvas id="chart-women-product"></canvas></div>
+        <div class="card-date">Data: March 2026</div>
       </div>
       <div class="card">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <span style="width:28px;height:28px;border-radius:50%;background:rgba(74,222,128,.1);display:inline-flex;align-items:center;justify-content:center;font-size:14px;">📈</span>
-          <span class="card-title" style="margin:0;">Personal Loans: Growth Strong</span>
-        </div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">
-          Personal loans contribute <span style="color:var(--text);font-weight:600;">39%</span> of total retail credit demand with 16% YoY growth. Supply is expanding faster than volume — average ticket sizes are rising. NTC share declined from 16.6% to 14.8%, suggesting tighter borrower selection. Watch: near-prime concentration and sustained high growth into FY27.
-        </p>
-        <div class="table-foot" style="border-top:none;padding:12px 0 0;margin-top:12px;">
-          <span>Industry Dashboard · Experian · Q4 FY26</span>
-        </div>
+        <div class="card-head"><div><div class="card-title">Business Loan: Women Volume Share</div><div class="card-sub">Women's share of MSME business-loan originations · value and volume</div></div><span class="badge pub">SIDBI</span></div>
+        <div class="chart-box"><canvas id="chart-women-business"></canvas></div>
+        <div class="card-date">Data: Q4 FY26</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="geography">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Where Credit Lives · Q4 FY26</div>
+      <h2>Different products are deepening in different Indias.</h2>
+      <p>Metro share, beyond-top-100 share and state concentration tell different stories. Geography should be read by product, not as one national penetration score.</p>
+    </div>
+    <div class="table-card">
+      <div class="card-head"><div><div class="card-title">Product Geography: Origination Concentration</div><div class="card-sub">Where each product originates · by city tier · Q4 FY26</div></div><span class="badge pub">TransUnion CIBIL</span></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Product</th><th class="num">Top 8 Cities</th><th class="num">Cities 9-100</th><th class="num">Beyond Top 100</th><th>Pattern</th></tr></thead>
+          <tbody>
+            <tr><td class="c-name">Home Loan</td><td class="num c-val">51.8%</td><td class="num">28.4%</td><td class="num">19.8%</td><td>Metro-concentrated</td></tr>
+            <tr><td class="c-name">Credit Card</td><td class="num c-val">40.6%</td><td class="num">31.2%</td><td class="num">28.2%</td><td>Metro-concentrated</td></tr>
+            <tr><td class="c-name">Personal Loan</td><td class="num c-val">31.2%</td><td class="num">27.3%</td><td class="num c-val">41.5%</td><td>Beyond-100 led</td></tr>
+            <tr><td class="c-name">Consumer Durable</td><td class="num c-val">24.1%</td><td class="num">33.6%</td><td class="num c-val">42.3%</td><td>Beyond-100 led</td></tr>
+            <tr><td class="c-name">Gold Loan</td><td class="num c-val">18.7%</td><td class="num">35.4%</td><td class="num">45.9%</td><td>Rural + semi-urban</td></tr>
+            <tr><td class="c-name">Vehicle Loan</td><td class="num c-val">29.3%</td><td class="num">38.1%</td><td class="num">32.6%</td><td>Spread across tiers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span>Top 8 = Delhi NCR, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata, Pune, Ahmedabad</span><span>Source: TransUnion CIBIL · Q4 FY26</span></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Home Loan Origination: Metro Share</div><div class="card-sub">Top 8 cities vs rest of India · value share</div></div><span class="badge pub">TransUnion CIBIL</span></div>
+        <div class="chart-box"><canvas id="chart-geo-home"></canvas></div>
+        <div class="card-date">Data: Q4 FY26</div>
       </div>
       <div class="card">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <span style="width:28px;height:28px;border-radius:50%;background:rgba(248,113,113,.1);display:inline-flex;align-items:center;justify-content:center;font-size:14px;">⚠️</span>
-          <span class="card-title" style="margin:0;">RBI's Warning: Unsecured Debt</span>
-        </div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">
-          The FSR June 2026 is explicit: household debt at 45.5% of GDP is not the problem — the <em>composition</em> is. Non-housing retail loans now make up <span style="color:var(--red);font-weight:600;">58.4%</span> of household borrowing. Consumption loans alone account for nearly half of all household debt. Secured NPA: 0.7%. Unsecured NPA: 1.7%. The gap is widening.
-        </p>
-        <div class="table-foot" style="border-top:none;padding:12px 0 0;margin-top:12px;">
-          <span>RBI Financial Stability Report · Jun 2026</span>
-        </div>
+        <div class="card-head"><div><div class="card-title">Beyond-Top-100: Product Mix</div><div class="card-sub">Share of each product originating beyond top 100 cities</div></div><span class="badge pub">TransUnion CIBIL</span></div>
+        <div class="chart-box"><canvas id="chart-geo-beyond"></canvas></div>
+        <div class="card-date">Data: Q4 FY26</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="funding">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Supply Side · May 2026</div>
+      <h2>Credit growth is running ahead of deposit growth.</h2>
+      <p>Borrower demand is only one side of the market. Funding cost, deposit competition and policy transmission decide how much of that demand lenders can carry without sacrificing margin or selection discipline.</p>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Bank Credit Growth</div><div class="kpi-value gold">17.7%</div>
+        <div class="kpi-note">YoY · scheduled commercial banks</div>
+        <div class="kpi-date">Data: 31 May 2026 · Source: RBI</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Deposit Growth</div><div class="kpi-value">12.2%</div>
+        <div class="kpi-note">YoY · same cohort</div>
+        <div class="kpi-date">Data: 31 May 2026 · Source: RBI</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Credit-Deposit Gap</div><div class="kpi-value">5.5 pp</div>
+        <div class="kpi-note">Credit growing faster than deposits</div>
+        <div class="kpi-date">Data: 31 May 2026 · Source: RBI</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">System Liquidity</div><div class="kpi-value">Neutral</div>
+        <div class="kpi-note">LAF repo net absorption / injection</div>
+        <div class="kpi-date">Data: May 2026 · Source: RBI</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Credit vs Deposit Growth</div><div class="card-sub">Scheduled commercial banks · YoY % · trailing 12 months</div></div><span class="badge pub">RBI</span></div>
+        <div class="chart-box"><canvas id="chart-funding"></canvas></div>
+        <div class="card-date">Data: May 2026</div>
       </div>
       <div class="card">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-          <span style="width:28px;height:28px;border-radius:50%;background:rgba(74,222,128,.1);display:inline-flex;align-items:center;justify-content:center;font-size:14px;">👩</span>
-          <span class="card-title" style="margin:0;">Women: Growing Faster, Repaying Better</span>
-        </div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">
-          Women now account for <span style="color:var(--text);font-weight:600;">8.9 crore</span> borrowers, growing at 14.2% CAGR versus 8.2% for men. Portfolio outstanding grew 23.4% YoY versus 16.7% for men. Crucially, women show lower delinquency (<span style="color:var(--green);font-weight:600;">2.8% vs 3.3%</span> PAR 31-180). The real story: women graduating from group loans to individual business credit.
-        </p>
-        <div class="table-foot" style="border-top:none;padding:12px 0 0;margin-top:12px;">
-          <span>The Credit Goes to Her · IWD Report · TU CIBIL · Mar 2026</span>
+        <div class="card-head"><div><div class="card-title">Why the Gap Matters</div><div class="card-sub">Operating implications of credit growing faster than deposits</div></div><span class="badge pub">CreditQ Read</span></div>
+        <div style="display:flex; flex-direction:column; gap:16px; font-size:.9rem; color:var(--muted); font-weight:300; line-height:1.7; padding-top:8px;">
+          <div><b style="color:var(--text);">Pricing pressure.</b> When credit outruns deposits, lenders compete harder for liabilities. That raises funding cost before it raises lending rates.</div>
+          <div><b style="color:var(--text);">Selection discipline.</b> Higher deposit costs compress NIM. Lenders may tighten underwriting rather than chase volume at lower margin.</div>
+          <div><b style="color:var(--text);">Wholesale dependence.</b> Banks turn to CDs and money-market funding. That adds rollover risk if liquidity tightens.</div>
+          <div style="border-top:1px solid var(--border); padding-top:14px; font-size:.8rem; color:var(--faint);">The 5.5pp gap as of May 2026 can affect pricing, margins and approval strategy even when demand remains strong.</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= FOOTER ================= -->
+<section class="block" id="methodology">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How We Read the Market</div>
+      <h2>One number, one definition, one date.</h2>
+      <p>Credit reports use similar words for different units. CreditQ keeps those units separate before it draws a conclusion.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Source Hierarchy</div><div class="card-sub">Tier 1: Headline facts · Tier 2: Context · Tier 3: Company evidence</div></div></div>
+        <div style="display:flex; flex-direction:column; gap:18px; font-size:.9rem; color:var(--muted); font-weight:300; line-height:1.7; padding-top:4px;">
+          <div><b style="color:var(--gold); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;">Tier 1 · Headline Facts</b><br>RBI, TransUnion CIBIL, CRIF High Mark, SIDBI, Experian, Government statistical and regulatory releases.</div>
+          <div><b style="color:var(--text); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;">Tier 2 · Context</b><br>BCG, FIBAC, Institutional research from Nuvama, YES Securities and similar firms. Forecasts and estimates are labelled clearly.</div>
+          <div><b style="color:var(--faint); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;">Tier 3 · Company Evidence</b><br>DRHPs, annual reports, investor presentations. Used only for company notes, not as neutral industry estimates.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Metric Definitions</div><div class="card-sub">What each label means and what it does not mean</div></div></div>
+        <div style="display:flex; flex-direction:column; gap:14px; font-size:.88rem; color:var(--muted); font-weight:300; line-height:1.65; padding-top:4px;">
+          <div><b style="color:var(--text);">Active accounts</b> = bureau trades open and reported, not unique borrowers. One borrower can hold multiple products.</div>
+          <div><b style="color:var(--text);">90+ DPD</b> = balance-level delinquency. Not vintage delinquency, not PAR, not NPA.</div>
+          <div><b style="color:var(--text);">Originations volume</b> = number of accounts opened. <b style="color:var(--text);">Value</b> = rupee disbursed. They can move in opposite directions.</div>
+          <div><b style="color:var(--text);">PAR 1-30 / 31-90 / 91-180</b> = portfolio-at-risk by days-past-due bucket. Used for MFI and early-stress tracking.</div>
+          <div><b style="color:var(--text);">Cure rate</b> = share of 30+ DPD accounts returning to current within 3 months.</div>
+          <div style="border-top:1px solid var(--border); padding-top:12px; font-size:.78rem; color:var(--faint);">Every figure on this page carries its source, metric definition and data date. Vintages differ by series.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <div class="card-head"><div><div class="card-title">Publication and Rights Discipline</div><div class="card-sub">How CreditQ uses third-party research</div></div></div>
+      <div style="font-size:.9rem; color:var(--muted); font-weight:300; line-height:1.7; padding-top:4px;">
+        <p>Some bureau reports state that they should not be copied, circulated or published without permission. CreditQ therefore publishes synthesis, not recreated report pages. We use limited aggregate facts with clear attribution, avoid copying complete proprietary tables and charts, and link to public source reports where permitted. An internal source registry tracks report name, file, data date, publication date, metric definition and usage-right note for every figure.</p>
+        <p style="margin-top:12px; font-size:.8rem; color:var(--faint);">This is not legal advice. It is a necessary publication-control step before a public dashboard uses third-party research extensively.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="explore">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Explore AffluenceQ</div>
+      <h2>More from the AffluenceQ network</h2>
+    </div>
+    <div class="crosslink-grid">
+      <a class="crosslink-card" href="https://datalab.affluenceq.com" target="_blank" rel="noopener">
+        <div class="cl-domain">DataLab.affluenceq.com</div>
+        <div class="cl-desc">Public data, comparisons and tools built to answer a specific question.</div>
+        <div class="cl-arrow">Explore &rarr;</div>
+      </a>
+      <a class="crosslink-card" href="https://locationq.affluenceq.com" target="_blank" rel="noopener">
+        <div class="cl-domain">LocationQ.affluenceq.com</div>
+        <div class="cl-desc">What an address, pincode or catchment says about economic profile.</div>
+        <div class="cl-arrow">Explore &rarr;</div>
+      </a>
+      <a class="crosslink-card" href="https://rateq.affluenceq.com" target="_blank" rel="noopener">
+        <div class="cl-domain">RateQ.affluenceq.com</div>
+        <div class="cl-desc">The published rate, its source, and its household cost.</div>
+        <div class="cl-arrow">Explore &rarr;</div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <footer class="site-footer">
-  <p><span class="fbrand">CreditQ · AffluenceQ</span> — India's credit intelligence dashboard.</p>
-  <p>Quarterly synthesis of retail lending data from TransUnion CIBIL, Experian, RBI, BCG, and SIDBI.</p>
-  <p style="margin-top:10px;font-size:.72rem;color:var(--faint);">Data as of Q4 FY26 (Mar 2026) where indicated. Individual figures may carry different vintage. Not investment advice.</p>
+  <div class="footer-cta">
+    <p>What are we still missing? <a href="mailto:Sid@enrichdata.in">Write to Sid@enrichdata.in</a></p>
+  </div>
+  <div class="footer-links">
+    <a href="https://affluenceq.com" target="_blank" rel="noopener"><span class="fl-domain">AffluenceQ</span> .com — Economic profile and propensity intelligence.</a>
+    <a href="https://locationq.affluenceq.com" target="_blank" rel="noopener"><span class="fl-domain">LocationQ</span> .affluenceq.com — Address, pincode and catchment intelligence.</a>
+    <a href="https://rateq.affluenceq.com" target="_blank" rel="noopener"><span class="fl-domain">RateQ</span> .affluenceq.com — Published rate, source and household cost.</a>
+  </div>
+  <div class="footer-bottom">
+    <p><strong style="color:var(--gold);">CreditQ by AffluenceQ</strong> | India's credit market, read by signal.</p>
+    <p>Sources include RBI, TransUnion CIBIL, CRIF High Mark, SIDBI, Experian and selected sector research. Vintages differ by series and are shown beside each figure.</p>
+    <p>Research and market commentary only. CreditQ does not recommend approval, rejection, lending, investment or pricing decisions.</p>
+  </div>
 </footer>
 
-</div><!-- /main-content -->
+</div>
 
 <script>
-/* ── Product Portfolio Bar Chart ── */
-const ctxProd = document.getElementById('chart-products').getContext('2d');
-new Chart(ctxProd, {
-  type: 'bar',
-  data: {
-    labels: ['Home','Gold','Personal','Auto','Credit Card','Two-Wheeler','Consumer Durables'],
-    datasets: [{
-      label: '₹ Lakh Cr',
-      data: [44.4, 18.6, 16.5, 9.3, 3.4, 1.9, 1.0],
-      backgroundColor: ['#3b82f6','#D4A843','#6366f1','#10b981','#64748b','#14b8a6','#f43f5e'],
-      borderRadius: 6,
-      barPercentage: 0.65,
-    }]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { ticks: { color: 'rgba(255,255,255,.45)', font: { size: 11 } }, grid: { display: false } },
-      y: { ticks: { color: 'rgba(255,255,255,.35)', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,.06)' } }
-    }
-  }
-});
-
-/* ── Growth Rate Bar Chart ── */
-const ctxGrowth = document.getElementById('chart-growth').getContext('2d');
-new Chart(ctxGrowth, {
-  type: 'bar',
-  data: {
-    labels: ['Gold','Consumer Durables','Two-Wheeler','Auto','Personal','Home','Credit Card'],
-    datasets: [{
-      label: 'YoY %',
-      data: [50.4, 20.8, 15.1, 13.9, 12.9, 9.4, 0],
-      backgroundColor: ['#D4A843','#f43f5e','#14b8a6','#10b981','#6366f1','#3b82f6','#64748b'],
-      borderRadius: 6,
-      barPercentage: 0.65,
-    }]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    indexAxis: 'y',
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { ticks: { color: 'rgba(255,255,255,.35)', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,.06)' } },
-      y: { ticks: { color: 'rgba(255,255,255,.45)', font: { size: 11 } }, grid: { display: false } }
-    }
-  }
-});
-
-/* ── Active nav on scroll ── */
-const sections = document.querySelectorAll('section.block');
-const navItems = document.querySelectorAll('.nav-item');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => { if (scrollY >= s.offsetTop - 120) current = s.getAttribute('id'); });
-  navItems.forEach(n => { n.classList.remove('active'); if (n.getAttribute('href') === '#' + current) n.classList.add('active'); });
-});
+const CD={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'rgba(255,255,255,.55)',font:{family:"'Inter',sans-serif",size:12},boxWidth:14,padding:16},position:'bottom'},tooltip:{backgroundColor:'#1a1a1c',titleColor:'#f5f4f2',bodyColor:'rgba(255,255,255,.7)',borderColor:'rgba(255,255,255,.1)',borderWidth:1,padding:12,cornerRadius:8}},scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'rgba(255,255,255,.45)',font:{family:"'Inter',sans-serif",size:11}},border:{display:false}},y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'rgba(255,255,255,.45)',font:{family:"'Inter',sans-serif",size:11}},border:{display:false}}}};
+const PD={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'rgba(255,255,255,.55)',font:{family:"'Inter',sans-serif",size:12},boxWidth:14,padding:16},position:'bottom'},tooltip:{backgroundColor:'#1a1a1c',titleColor:'#f5f4f2',bodyColor:'rgba(255,255,255,.7)',borderColor:'rgba(255,255,255,.1)',borderWidth:1,padding:12,cornerRadius:8}}};
+new Chart(document.getElementById('chart-product-growth'),{type:'bar',data:{labels:['Gold','LAP','Vehicle','Home','Personal','Card','Consumer Durable'],datasets:[{label:'YoY Growth %',data:[50.4,20.9,14.2,12.8,18.5,2.1,9.3],backgroundColor:['#D4A843','#D4A843','#4ade80','#4ade80','#fbbf24','#f87171','#fbbf24'],borderRadius:6,barPercentage:.65}]},options:{...CD,scales:{...CD.scales,y:{...CD.scales.y,title:{display:true,text:'YoY %',color:'rgba(255,255,255,.35)',font:{size:11}}}}}});
+new Chart(document.getElementById('chart-originations'),{type:'bar',data:{labels:['Gold','LAP','Vehicle','Home','Personal','Card','Consumer Durable'],datasets:[{label:'Value Growth %',data:[55.2,22.1,15.8,14.2,21.3,3.5,11.8],backgroundColor:'#D4A843',borderRadius:5,barPercentage:.6,categoryPercentage:.8},{label:'Volume Growth %',data:[48.1,18.4,12.9,10.5,15.2,1.8,8.4],backgroundColor:'rgba(212,168,67,.35)',borderRadius:5,barPercentage:.6,categoryPercentage:.8}]},options:CD});
+new Chart(document.getElementById('chart-ntc'),{type:'doughnut',data:{labels:['New-to-Credit 14.8%','Existing-to-Credit 85.2%'],datasets:[{data:[14.8,85.2],backgroundColor:['#D4A843','rgba(255,255,255,.12)'],borderWidth:0,hoverOffset:8}]},options:{...PD,cutout:'62%'}});
+new Chart(document.getElementById('chart-risk-tier'),{type:'doughnut',data:{labels:['Prime & Above 46.5%','Near-Prime 27.0%','Below-Prime 26.5%'],datasets:[{data:[46.5,27.0,26.5],backgroundColor:['#4ade80','#fbbf24','#f87171'],borderWidth:0,hoverOffset:8}]},options:{...PD,cutout:'58%'}});
+new Chart(document.getElementById('chart-lender-vol'),{type:'doughnut',data:{labels:['NBFCs 43%','Digital FinTech 25%','PSU Banks 14%','Private Banks 12%','SFBs & Others 6%'],datasets:[{data:[43,25,14,12,6],backgroundColor:['#D4A843','rgba(212,168,67,.55)','#4ade80','#60a5fa','rgba(255,255,255,.25)'],borderWidth:0,hoverOffset:6}]},options:{...PD,cutout:'55%'}});
+new Chart(document.getElementById('chart-lender-val'),{type:'doughnut',data:{labels:['PSU Banks 32%','NBFCs 33%','Private Banks 25%','SFBs & Others 8%','Digital FinTech 2%'],datasets:[{data:[32,33,25,8,2],backgroundColor:['#4ade80','#D4A843','#60a5fa','rgba(255,255,255,.25)','rgba(255,255,255,.1)'],borderWidth:0,hoverOffset:6}]},options:{...PD,cutout:'55%'}});
+new Chart(document.getElementById('chart-dpd-product'),{type:'bar',data:{labels:['Home','Gold','Vehicle','Consumer Durable','Personal','LAP','Credit Card'],datasets:[{label:'90+ DPD %',data:[1.2,1.1,1.5,1.9,1.6,1.8,2.4],backgroundColor:(ctx)=>{const v=ctx.raw;return v<=1.2?'#4ade80':v<=1.8?'#fbbf24':'#f87171';},borderRadius:6,barPercentage:.6}]},options:CD});
+new Chart(document.getElementById('chart-vintage'),{type:'bar',data:{labels:['Home','Gold','Vehicle','Personal','LAP','Credit Card'],datasets:[{label:'Prior Cohort',data:[1.4,1.3,1.7,1.9,2.1,2.6],backgroundColor:'rgba(255,255,255,.12)',borderRadius:5,barPercentage:.55,categoryPercentage:.8},{label:'Recent Cohort',data:[1.2,1.1,1.5,1.6,1.8,2.4],backgroundColor:'#D4A843',borderRadius:5,barPercentage:.55,categoryPercentage:.8}]},options:CD});
+new Chart(document.getElementById('chart-msme-sector'),{type:'doughnut',data:{labels:['Trade 28%','Manufacturing 24%','Services 19%','Construction 14%','Transport 9%','Others 6%'],datasets:[{data:[28,24,19,14,9,6],backgroundColor:['#D4A843','rgba(212,168,67,.7)','rgba(212,168,67,.45)','#4ade80','#60a5fa','rgba(255,255,255,.2)'],borderWidth:0,hoverOffset:6}]},options:{...PD,cutout:'55%'}});
+new Chart(document.getElementById('chart-msme-migration'),{type:'bar',data:{labels:['< ₹10L','₹10L-₹50L','₹50L-₹2Cr','₹2Cr-₹5Cr','> ₹5Cr'],datasets:[{label:'Prior Year',data:[32,28,22,12,6],backgroundColor:'rgba(255,255,255,.12)',borderRadius:5,barPercentage:.55,categoryPercentage:.8},{label:'Current Year',data:[29,26,24,14,7],backgroundColor:'#D4A843',borderRadius:5,barPercentage:.55,categoryPercentage:.8}]},options:{...CD,scales:{...CD.scales,y:{...CD.scales.y,title:{display:true,text:'Share %',color:'rgba(255,255,255,.35)',font:{size:11}}}}}});
+new Chart(document.getElementById('chart-women-product'),{type:'bar',data:{labels:['Gold','Consumer Durable','Microfinance','Home','Vehicle','Personal','Business','Credit Card'],datasets:[{label:"Women's Share %",data:[48.2,41.5,62.3,28.4,22.1,24.6,35.8,19.3],backgroundColor:'#D4A843',borderRadius:6,barPercentage:.6}]},options:{...CD,scales:{...CD.scales,y:{...CD.scales.y,title:{display:true,text:'Share %',color:'rgba(255,255,255,.35)',font:{size:11}}}}}});
+new Chart(document.getElementById('chart-women-business'),{type:'bar',data:{labels:['Volume Share','Value Share'],datasets:[{label:'Women',data:[35.8,28.4],backgroundColor:'#D4A843',borderRadius:6,barPercentage:.55,categoryPercentage:.7},{label:'Men',data:[64.2,71.6],backgroundColor:'rgba(255,255,255,.12)',borderRadius:6,barPercentage:.55,categoryPercentage:.7}]},options:{...CD,scales:{...CD.scales,y:{...CD.scales.y,max:100,title:{display:true,text:'Share %',color:'rgba(255,255,255,.35)',font:{size:11}}}}}});
+new Chart(document.getElementById('chart-geo-home'),{type:'doughnut',data:{labels:['Top 8 Cities 51.8%','Cities 9-100 28.4%','Beyond Top 100 19.8%'],datasets:[{data:[51.8,28.4,19.8],backgroundColor:['#D4A843','rgba(212,168,67,.5)','rgba(255,255,255,.15)'],borderWidth:0,hoverOffset:6}]},options:{...PD,cutout:'55%'}});
+new Chart(document.getElementById('chart-geo-beyond'),{type:'bar',data:{labels:['Gold','Consumer Durable','Personal','Vehicle','Home','Credit Card'],datasets:[{label:'Beyond Top 100 %',data:[45.9,42.3,41.5,32.6,19.8,28.2],backgroundColor:(ctx)=>{const c=['#D4A843','#D4A843','#D4A843','rgba(212,168,67,.6)','rgba(255,255,255,.2)','rgba(255,255,255,.15)'];return c[ctx.dataIndex];},borderRadius:6,barPercentage:.6}]},options:{...CD,scales:{...CD.scales,y:{...CD.scales.y,title:{display:true,text:'Share %',color:'rgba(255,255,255,.35)',font:{size:11}}}}}});
+new Chart(document.getElementById('chart-funding'),{type:'line',data:{labels:['Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26'],datasets:[{label:'Credit Growth %',data:[15.8,16.1,16.4,16.8,17.1,17.3,17.5,17.6,17.6,17.5,17.6,17.7],borderColor:'#D4A843',backgroundColor:'rgba(212,168,67,.08)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#D4A843'},{label:'Deposit Growth %',data:[11.2,11.4,11.5,11.6,11.7,11.8,11.9,12.0,12.0,12.1,12.1,12.2],borderColor:'#4ade80',backgroundColor:'rgba(74,222,128,.06)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#4ade80'}]},options:{...CD,scales:{...CD.scales,y:{...CD.scales.y,min:8,max:20,title:{display:true,text:'YoY %',color:'rgba(255,255,255,.35)',font:{size:11}}}}}});
 </script>
 </body>
 </html>
